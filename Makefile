@@ -56,7 +56,7 @@ XPKGS = provider-cloudflare
 xpkg.build.provider-cloudflare: do.build.images
 
 # Setup Package Metadata
-CROSSPLANE_VERSION = 2.0.2
+CROSSPLANE_VERSION = 2.5.0
 -include build/makelib/local.xpkg.mk
 -include build/makelib/controlplane.mk
 
