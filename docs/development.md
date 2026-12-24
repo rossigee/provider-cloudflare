@@ -4,7 +4,7 @@ Guide for developing the Cloudflare provider.
 
 ## Prerequisites
 
-- Go 1.27+
+- Go 1.27.5+
 - Kubernetes cluster
 - kubectl configured
 

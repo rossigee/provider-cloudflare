@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [v0.23.1] - 2026-12-25
+
+### Fixed
+- ProviderConfig reconciler skips status writes when nothing changed, so no-op reconciles no longer re-trigger themselves.
+- Removed the leftover `golang.org/x/net` replace that pinned v0.46.0 down to v0.33.0.
+
+### Changed
+- Built with Go 1.27.5 (previously 1.27.4) to clear govulncheck stdlib findings.
+- Bumped Go module dependencies (OpenTelemetry and controller-runtime). Crossplane runtime remains on the rossigee fork `v2.5.0-dev-5`.
+
+### Tests
+- Added ProviderConfig controller tests.
+
 ## [v0.23.0] - 2026-11-19
 
 ### Changed
