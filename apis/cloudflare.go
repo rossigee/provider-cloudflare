@@ -19,6 +19,7 @@ package apis
 
 import (
 	accessv1beta1 "github.com/rossigee/provider-cloudflare/apis/access/v1beta1"
+	accountv1beta1 "github.com/rossigee/provider-cloudflare/apis/account/v1beta1"
 	aigatewayv1beta1 "github.com/rossigee/provider-cloudflare/apis/aigateway/v1beta1"
 	cachev1beta1 "github.com/rossigee/provider-cloudflare/apis/cache/v1beta1"
 	devicev1beta1 "github.com/rossigee/provider-cloudflare/apis/device/v1beta1"
@@ -73,6 +74,7 @@ func init() {
 		pagesv1beta1.SchemeBuilder.AddToScheme,
 		pagerulesv1beta1.SchemeBuilder.AddToScheme,
 		aigatewayv1beta1.SchemeBuilder.AddToScheme,
+		accountv1beta1.SchemeBuilder.AddToScheme,
 	)
 }
 

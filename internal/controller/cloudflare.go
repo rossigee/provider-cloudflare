@@ -23,6 +23,7 @@ import (
 
 	"github.com/crossplane/crossplane-runtime/v2/pkg/logging"
 	"github.com/rossigee/provider-cloudflare/internal/controller/access"
+	"github.com/rossigee/provider-cloudflare/internal/controller/account"
 	"github.com/rossigee/provider-cloudflare/internal/controller/aigateway"
 	"github.com/rossigee/provider-cloudflare/internal/controller/cache"
 	"github.com/rossigee/provider-cloudflare/internal/controller/device"
@@ -79,6 +80,7 @@ func Setup(mgr ctrl.Manager, l logging.Logger, wl workqueue.TypedRateLimiter[any
 		device.Setup,
 		pages.Setup,
 		pagerules.Setup,
+		account.Setup,
 	} {
 		if err := setup(mgr, l, wl); err != nil {
 			return err
@@ -118,6 +120,7 @@ func SetupMinimal(mgr ctrl.Manager, l logging.Logger, wl workqueue.TypedRateLimi
 		device.Setup,
 		pages.Setup,
 		pagerules.Setup,
+		account.Setup,
 	} {
 		if err := setup(mgr, l, wl); err != nil {
 			return err
@@ -136,6 +139,7 @@ func setupRBAC(c client.Client, l logging.Logger) error {
 	rules := []rbacv1.PolicyRule{
 		{APIGroups: []string{"access.cloudflare.m.crossplane.io"}, Resources: []string{"accessapplications", "accessapplications/status"}, Verbs: []string{"get", "list", "watch", "update", "patch", "create"}},
 		{APIGroups: []string{"cache.cloudflare.m.crossplane.io"}, Resources: []string{"cacherules", "cacherules/status"}, Verbs: []string{"get", "list", "watch", "update", "patch", "create"}},
+		{APIGroups: []string{"account.cloudflare.m.crossplane.io"}, Resources: []string{"apitokens", "apitokens/status"}, Verbs: []string{"get", "list", "watch", "update", "patch", "create"}},
 		{APIGroups: []string{"cloudflare.m.crossplane.io"}, Resources: []string{"providerconfigs", "providerconfigs/status", "providerconfigusages", "providerconfigusages/status"}, Verbs: []string{"get", "list", "watch", "update", "patch", "create"}},
 		{APIGroups: []string{"device.cloudflare.m.crossplane.io"}, Resources: []string{"deviceposturerules", "deviceposturerules/status"}, Verbs: []string{"get", "list", "watch", "update", "patch", "create"}},
 		{APIGroups: []string{"dns.cloudflare.m.crossplane.io"}, Resources: []string{"records", "records/status"}, Verbs: []string{"get", "list", "watch", "update", "patch", "create"}},
