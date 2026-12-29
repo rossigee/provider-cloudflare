@@ -1,0 +1,19 @@
+apiVersion: account.cloudflare.m.crossplane.io/v1beta1
+kind: ApiToken
+metadata:
+  name: example-workers-ai-token
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: example-workers-ai-token
+    policies:
+      - effect: allow
+        permissionGroups:
+          - id: "<workers-ai-permission-group-id>"
+        resources:
+          com.cloudflare.api.account.*: "*"
+  providerConfigRef:
+    kind: ProviderConfig
+    name: cloudflare-golder-master
+  writeConnectionSecretToRef:
+    name: example-workers-ai-token
