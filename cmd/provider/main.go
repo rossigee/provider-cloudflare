@@ -22,6 +22,7 @@ import (
 	"runtime"
 	"time"
 
+	"github.com/alecthomas/kingpin/v2"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/logging"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/statemetrics"
 	"github.com/rossigee/provider-cloudflare/apis"
@@ -50,7 +51,6 @@ import (
 	"github.com/rossigee/provider-cloudflare/internal/features"
 	"github.com/rossigee/provider-cloudflare/internal/tracing"
 	"github.com/rossigee/provider-cloudflare/internal/version"
-	"gopkg.in/alecthomas/kingpin.v2"
 	apimachineryruntime "k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/client-go/kubernetes/scheme"
 	"k8s.io/client-go/util/workqueue"
