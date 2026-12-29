@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [v0.23.2] - 2026-12-29
+
+### Added
+- `account.cloudflare.m.crossplane.io/v1beta1` `ApiToken` managed resource for creating/updating/deleting Cloudflare API tokens and publishing the token value to a connection secret.
+
 ## [v0.23.1] - 2026-12-25
 
 ### Fixed
